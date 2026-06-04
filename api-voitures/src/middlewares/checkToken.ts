@@ -1,43 +1,27 @@
 import "dotenv/config";
-import { NextFunction, Request, Response } from 'express';
-import jwt from "jsonwebtoken";
+import { NextFunction, Request, Response } from "express";
 
-export interface DecodeToken {
-    id: number;
-    username: string;
-    email: string;
-    iat: number;
-    exp: number;
-}
+export async function basicAuth(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  const authHeader = req.headers["authorization"];
+  if (!authHeader) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="example"');
+    return res.sendStatus(401);
+  }
 
-export async function checkToken(req: Request, res: Response, next: NextFunction) {
-    const fullToken = req.headers.authorization;
-    if (!fullToken) {
-        res.status(401).send("No token provided");
-    }
-    else {
+  const base64Credentials = authHeader.split(" ")[1];
+  const credentials = Buffer.from(base64Credentials, "base64").toString(
+    "ascii",
+  );
+  const [username, password] = credentials.split(":");
 
-        const [typeToken, token] = fullToken.split(" ");
-        if(typeToken !== "Bearer"){
-            res.status(401).send("Invalid token type");
-        }
-        else {
-            try {
-                console.log('token', token)
-                const decoded = jwt.verify(token, process.env.JWT_SECRET!)
-                console.log('decoded', decoded);
-                if (decoded) {
-                    req.token = token;
-                    next();
-                }
-                else {
-                    res.status(401).send("Invalid token");
-                }
-            }
-            catch(e){
-                console.log('invalid token on verify', e)
-                res.status(401).send("Invalid token on verify");
-            }
-        }
-    }
+  if (username === "user" && password === "pass") {
+    next();
+  } else {
+    res.setHeader("WWW-Authenticate", 'Basic realm="example"');
+    res.sendStatus(401);
+  }
 }
