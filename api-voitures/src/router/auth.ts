@@ -13,6 +13,7 @@ authRouter.post("/register", async (req, res) => {
   const userWithpseudo = await prisma.user.findFirst({ where: { pseudo } });
   if (userWithpseudo) {
     res.status(400).json("pseudo already exists");
+    // Techniquement on peut ne pas dire que pseudo existe pour éviter le brut-force, et envoyer un mail à la personne qui à ce pseudo, mais on enregistre pas les mails
   } else {
     const hashedmotdpasse = await bcrypt.hash(
       motdpasse,
@@ -24,7 +25,7 @@ authRouter.post("/register", async (req, res) => {
         pseudo,
       },
     });
-    res.json(newUser);
+    res.status(201).json(newUser.pseudo + "a été créé");
   }
 });
 
@@ -40,9 +41,8 @@ authRouter.post("/login", async (req, res) => {
     );
     if (ismotdpasseCorrect) {
       const token = jwt.sign(userWithpseudo, process.env.JWT_SECRET!);
-      res.json({
+      res.status(200).json({
         token,
-        ...userWithpseudo,
       });
     } else {
       res.status(400).json("pseudo ou motdpasse is incorrect");
