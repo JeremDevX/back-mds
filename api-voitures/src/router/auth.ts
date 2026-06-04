@@ -32,7 +32,7 @@ authRouter.post("/login", async (req, res) => {
   const { pseudo, motdpasse } = req.body;
   const userWithpseudo = await prisma.user.findFirst({ where: { pseudo } });
   if (!userWithpseudo) {
-    res.status(400).json("pseudo is incorrect");
+    res.status(400).json("pseudo ou motdpasse is incorrect");
   } else {
     const ismotdpasseCorrect = await bcrypt.compare(
       motdpasse,
@@ -45,7 +45,7 @@ authRouter.post("/login", async (req, res) => {
         ...userWithpseudo,
       });
     } else {
-      res.status(400).json("motdpasse is incorrect");
+      res.status(400).json("pseudo ou motdpasse is incorrect");
     }
   }
 });
