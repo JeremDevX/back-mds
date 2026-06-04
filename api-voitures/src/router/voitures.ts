@@ -27,7 +27,7 @@ voituresRouter.post("/", async (req, res) => {
         price,
       },
     });
-    res.json(newVoiture);
+    res.status(201).json(newVoiture);
   }
 });
 
