@@ -10,8 +10,8 @@ voituresRouter.get("/", async (req, res) => {
   res.json(voitures);
 });
 
-voituresRouter.get("/?id", async (req, res) => {
-  const id = parseInt(req.query.id as string);
+voituresRouter.get("/:id", async (req, res) => {
+  const id = parseInt(req.params.id);
   const voiture = await prisma.voiture.findFirst({ where: { id: id } });
   res.json(voiture);
 });
@@ -47,9 +47,9 @@ voituresRouter.patch("/:id", async (req, res) => {
   }
 });
 
-voituresRouter.delete("/?id", async (req, res) => {
+voituresRouter.delete("/:id", async (req, res) => {
   const actual = await prisma.voiture.findFirst({
-    where: { id: parseInt(req.query.id as string) },
+    where: { id: parseInt(req.params.id as string) },
   });
   if (actual) {
     await prisma.voiture.delete({

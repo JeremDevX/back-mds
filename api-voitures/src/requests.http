@@ -26,7 +26,7 @@ GET http://localhost:1992/voitures/
 Authorization: Bearer {{token}}
 
 ### Get one voiture (by query param)
-GET http://localhost:1992/voitures/?{{id}}
+GET http://localhost:1992/voitures/{{id}}
 Authorization: Bearer {{token}}
 
 ### Create voiture (body wrapped in data)
@@ -54,6 +54,6 @@ Authorization: Bearer {{token}}
 }
 
 ### Delete voiture (by query param)
-DELETE http://localhost:1992/voitures/?1
+DELETE http://localhost:1992/voitures/{{id}}
 Content-Type: application/json
 Authorization: Bearer {{token}}
