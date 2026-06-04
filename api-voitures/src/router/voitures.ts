@@ -55,7 +55,7 @@ voituresRouter.delete("/:id", async (req, res) => {
     await prisma.voiture.delete({
       where: { id: actual.id },
     });
-    res.json(actual);
+    res.status(204).send();
   } else {
     res.status(404).send("Voiture not found");
   }

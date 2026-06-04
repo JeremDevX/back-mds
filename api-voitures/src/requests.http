@@ -1,7 +1,7 @@
 # create a variable for token
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicHNldWRvIjoidGhvbWFzbGFmb3JnZUBnbWFpbC5jb20iLCJtb3RkcGFzc2UiOiIkMmIkMTAkdzFZem9aOEVBMGdLNjJ2TWRDcDl0ZU81SEFkVEtCTC5ZOTBaRXc3M3ZSMGFTUEVMYTNpVWkiLCJpYXQiOjE3ODA1NzYzMzd9.tOZkJ2h4P_8deldzoL76RucVxVFVTbqS11y8MJJpISA
 
-@id = 1
+@id = 2
 
 ### Register
 POST http://localhost:1992/auth/register
