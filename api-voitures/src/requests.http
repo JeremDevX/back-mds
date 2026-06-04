@@ -6,7 +6,7 @@ POST http://localhost:1992/auth/register
 Content-Type: application/json
 
 {
-  "pseudo": "thomaslaforge@gmail.com",
+  "pseudo": "thomaslaforge",
   "motdpasse": "admin1234"
 }
 
@@ -15,7 +15,7 @@ POST http://localhost:1992/auth/login
 Content-Type: application/json
 
 {
-  "pseudo": "thomaslaforge@gmail.com",
+  "pseudo": "thomaslaforge",
   "motdpasse": "admin1234"
 }
 
