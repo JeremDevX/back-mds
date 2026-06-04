@@ -14,7 +14,7 @@ const apiRouter = express.Router();
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/voitures", checkToken, voituresRouter);
 
-app.use("/", apiRouter);
+app.use("/api", apiRouter);
 
 app.listen(process.env.PORT, () => {
   console.log(`voiture api listening on port ${process.env.PORT}!`);
