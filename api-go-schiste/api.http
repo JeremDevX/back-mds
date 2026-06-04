@@ -1,4 +1,33 @@
 @baseUrl = http://localhost:3022
-
+@id = 1
+@idPut = 2
 ### GET all schistes
 GET {{baseUrl}}/api/schistes
+
+### GET a schiste by id
+GET {{baseUrl}}/api/schistes/{{id}}
+
+### POST new schiste
+POST {{baseUrl}}/api/schistes
+Content-Type: application/json
+
+{
+    "nom" : "Caillou",
+    "origine" : "QuelquePart",
+    "profondeur": -1000,
+    "description": "C'est un caillou"
+}
+
+### DELETE a schiste by id
+DELETE {{baseUrl}}/api/schistes/{{id}}
+
+### UPDATE a schiste by id
+PUT {{baseUrl}}/api/schistes/{{idPut}}
+Content-Type: application/json
+
+{
+    "nom" : "Caillou",
+    "origine" : "QuelquePart",
+    "profondeur": -1000,
+    "description": "C'est un caillou spécial "
+}
