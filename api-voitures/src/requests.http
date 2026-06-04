@@ -2,7 +2,7 @@
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicHNldWRvIjoidGhvbWFzbGFmb3JnZUBnbWFpbC5jb20iLCJtb3RkcGFzc2UiOiIkMmIkMTAkVkNCeURSY0lyM1hyVTVWeS96anhvZXFST1JIU2pqa1dyMm9uNDAudjlRSUpiTjlmR1hxcDYiLCJpYXQiOjE3ODA1MjYwODZ9.hVMt3rzu9pR-sRSbTcMm6owWqn_7zDDcC7586kGz9UM
 
 ### Register
-POST http://localhost:1992/auth/local/register
+POST http://localhost:3000/auth/local/register
 Content-Type: application/json
 
 {
@@ -11,7 +11,7 @@ Content-Type: application/json
 }
 
 ### Login
-POST http://localhost:1992/auth/local
+POST http://localhost:3000/auth/local
 Content-Type: application/json
 
 {
@@ -20,15 +20,15 @@ Content-Type: application/json
 }
 
 ### Get all voitures
-GET http://localhost:1992/voitures/get-all
+GET http://localhost:3000/voitures/get-all
 Authorization: Bearer {{token}}
 
 ### Get one voiture (by query param)
-GET http://localhost:1992/voitures/get-this-one?id=1
+GET http://localhost:3000/voitures/get-this-one?id=3
 Authorization: Bearer {{token}}
 
 ### Create voiture (body wrapped in data)
-POST http://localhost:1992/voitures/create
+POST http://localhost:3000/voitures/create
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -40,7 +40,7 @@ Authorization: Bearer {{token}}
 }
 
 ### Update voiture (PATCH, id in path, body wrapped in data)
-PATCH http://localhost:1992/voitures/update/1
+PATCH http://localhost:3000/voitures/update/1
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -52,5 +52,5 @@ Authorization: Bearer {{token}}
 }
 
 ### Delete voiture (by query param)
-DELETE http://localhost:1992/voitures/delete?id=1
+DELETE http://localhost:3000/voitures/delete?id=1
 Authorization: Bearer {{token}}
